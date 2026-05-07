@@ -1,0 +1,25 @@
+modules:
+  confluence:spacePage:
+    - key: hello-confluence-space-hello-world-space-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: hello-confluence-space
+      route: hello-world
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:space:confluence
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/e6b0360f-b222-43ce-b661-81a7286b512f
